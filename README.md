@@ -88,7 +88,7 @@ import secrets
 words = open("output/asian_diceware_7776.txt").read().split()
 assert len(words) == 7776
 phrase = "-".join(secrets.choice(words) for _ in range(6))
-print(phrase)        # ~77.5 bits, e.g. tofu-ramen-bazaar-oolong-gecko-haiku
+print(phrase)  # ~77.5 bits, e.g. tofu-ramen-bazaar-oolong-gecko-haiku
 ```
 
 Use `secrets` (a cryptographically secure RNG), never `random`, for passphrases.
@@ -316,7 +316,7 @@ import secrets
 words = open("output/asian_diceware_7776.txt").read().split()
 assert len(words) == 7776
 phrase = "-".join(secrets.choice(words) for _ in range(6))
-print(phrase)        # 約 77.5 bits，例如 tofu-ramen-bazaar-oolong-gecko-haiku
+print(phrase)  # 約 77.5 bits，例如 tofu-ramen-bazaar-oolong-gecko-haiku
 ```
 
 產生密語請使用 `secrets`（密碼學安全的亂數），不要使用 `random`。
