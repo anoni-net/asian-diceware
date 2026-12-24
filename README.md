@@ -133,10 +133,12 @@ The dice table is a number↔word codebook, so it is useful beyond passphrases:
   secret and prefer one-time use, or split it (you say the first three words,
   they reply with the next three).
 - **Reading a number aloud without mistakes.** To compare a value such as a key
-  fingerprint or safety number, encode it with this table (write the number in
-  base-6 and look up each five-digit group) and read the words instead of the
-  digits — far less error-prone over the phone. This is what the PGP word list
-  does.
+  fingerprint or safety number, encode it with this table and read the words
+  instead of the digits, which is far less error-prone over the phone. Write the
+  number in base-6, pad it with leading zeros to a multiple of five digits, add 1
+  to every digit (base-6 digits run 0–5, dice run 1–6), then look up each
+  five-digit group. For example, 2026 is `13214` in base-6, which becomes `24325`,
+  or `disciples`. The PGP word list works on the same idea.
 
 The list itself is public and provides no encryption on its own; it only makes a
 shared value easy to say and compare. The security comes from how you exchange
@@ -351,7 +353,7 @@ Linux 也可使用 `shuf` 搭配安全的亂數來源：
 骰子表是一份號碼與字的對照，用途不限於產生密語：
 
 - **兩人之間的暗號**：見面時一同擲出一組字，各自記住。日後於電話或訊息中互報這組字，確認對方為本人、未遭冒充。暗號需保密，最好一次性使用，或拆開使用（你報前三個字，對方回後三個字）。
-- **將號碼唸成字、避免聽錯**：核對金鑰指紋、安全碼這類數字時，先以這張表將號碼換算成字（將數字寫成六進位，每五位查一個字）。唸字比唸一長串數字不易出錯，PGP word list 即採此法。
+- **將號碼唸成字、避免聽錯**：核對金鑰指紋、安全碼這類數字時，先以此表將號碼換算成字：把數字寫成六進位，前面補 0 到五的倍數，每一位加 1（六進位是 0–5，骰子是 1–6），再每五位查一個字。例如 2026 的六進位是 `13214`，加 1 之後是 `24325`，對應 `disciples`。唸字比唸一長串數字不易出錯，PGP word list 即採此法。
 
 此表本身公開，不提供加密，僅讓共用的數值便於唸讀與核對。安全與否取決於數值如何交換與保管（當面交換、已驗證的管道、可辨識對方聲音）。
 
@@ -381,12 +383,12 @@ python scripts/make_booklet.py --size a5   # 產出 output/asian_diceware_7776_b
 
 詞表 pin 入 **292 個有字典背書的亞洲外來語**（約占 7776 的 3.8%，經 OED、Merriam-Webster、Cambridge 查證）。v0.4 從 161 擴充而來，採「辨識度優先」原則：偏好台灣與華語圈可辨識的詞，冷僻但有字典背書的詞留作 `hold`，不以冷僻詞勉強湊到整數。依語源舉例：
 
-- **日語（102）**：`sushi` `ramen` `tofu` `miso` `matcha` `bento` `karaoke` `karate` `judo` `ninja` `samurai` `kimono` `origami` `emoji` `manga` `anime` `tsunami` `zen` `umami` `onsen` `dashi` `yakitori` `katsu` `kawaii` `cosplay` `kombucha` `shiitake` `yakuza`。
+- **日語（102）**：`sushi` `ramen` `tofu` `miso` `matcha` `bento` `karaoke` `karate` `judo` `ninja` `samurai` `kimono` `origami` `emoji` `manga` `anime` `tsunami` `zen` `umami` `onsen` `dashi` `yakitori` `katsu` `kawaii` `cosplay` `kombucha` `reiki` `shiitake` `yakuza` `kaizen`。
 - **韓語（35）**：`kimchi` `bibimbap` `bulgogi` `soju` `hangul` `taekwondo` `hallyu` `manhwa` `mukbang` `oppa` `galbi` `ramyeon` `doenjang` `bingsu`（不少是 OED 2021、2024、2026 韓流批次新增）。
 - **華語/Mandarin（16）**：`typhoon` `oolong` `ginseng` `qigong` `kowtow` `pinyin` `yin` `yang` `boba` `lychee` `mahjong` `wushu` `bao`。
 - **粵語（8）**：`wok` `wonton` `hoisin` `kumquat` `loquat` `cheongsam` `longan`。
 - **閩南語/台語（1）**：`ketchup`（源頭可追溯至閩南語）。
-- **南亞/梵語（91）**：`yoga` `karma` `guru` `mantra` `nirvana` `avatar` `chakra` `naan` `biryani` `masala` `ghee` `chai` `lassi` `samosa` `tikka` `tandoor` `sitar` `sari` `paratha` `pakora` `cashmere` `cardamom` `henna` `cheetah` `mongoose` `bazaar` `pundit`。
+- **南亞/梵語（91）**：`yoga` `karma` `guru` `mantra` `nirvana` `avatar` `chakra` `mandala` `naan` `biryani` `masala` `ghee` `chai` `lassi` `samosa` `tikka` `tandoor` `sitar` `sari` `paratha` `pakora` `cashmere` `cardamom` `henna` `cheetah` `mongoose` `bazaar` `pundit`。
 - **其他亞洲（馬來、東南亞等，39）**：`bamboo` `gong` `curry` `mango` `durian` `satay` `batik` `sarong` `rattan` `tempeh` `orangutan` `gecko` `cockatoo` `pangolin` `sriracha` `sambal` `rambutan` `gamelan` `shampoo` `bungalow` `jungle`。
 
 **未必看得出是亞洲外來語的字**：`tycoon`（大亨）、`honcho`（老大）、`ketchup`、`shampoo`、`bungalow`、`jungle`、`loot`、`thug`、`cushy`、`atoll`、`gecko`、`cheetah`、`gong`、`avatar`、`guru`、`bazaar`、`dinghy`、`mongoose`。
