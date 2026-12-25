@@ -12,7 +12,7 @@ dependencies = []
 # Only needed to (re)generate the vendored frequency snapshot in data/sources/.
 # The pipeline itself runs offline against the vendored snapshot and needs none of these.
 snapshot = ["wordfreq>=3.0"]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+dev = ["pytest>=8.0", "ruff==0.17.8"]
 # Only needed to render the printable booklet PDF (scripts/make_booklet.py).
 booklet = ["weasyprint>=60", "segno>=1.6"]
 
